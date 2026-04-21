@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap');
+
+@theme {
+  --color-glitch-cyan: #00ffff;
+  --color-glitch-magenta: #ff00ff;
+  --color-terminal-bg: #050505;
+  --font-pixel: "Silkscreen", cursive;
+  --font-mono-vt: "VT323", monospace;
+}
+
+@utility neon-cyan {
+  text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff, 0 0 10px #00ffff;
+}
+
+@utility glitch-border {
+  border: 2px solid #00ffff;
+  box-shadow: 4px 4px 0 #ff00ff;
+}
+
+@layer utilities {
+  @keyframes tear {
+    0% { clip-path: inset(10% 0 30% 0); transform: translate(-5px); }
+    10% { clip-path: inset(40% 0 10% 0); transform: translate(5px); }
+    20% { clip-path: inset(15% 0 60% 0); transform: translate(-10px); }
+    30% { clip-path: inset(50% 0 5% 0); transform: translate(10px); }
+    40% { clip-path: inset(25% 0 35% 0); transform: translate(-5px); }
+    50% { clip-path: inset(0% 0 0% 0); transform: translate(0); }
+  }
+
+  @keyframes noise {
+    0% { transform: translateY(0); }
+    10% { transform: translateY(-1px); }
+    20% { transform: translateY(1px); }
+    30% { transform: translateY(-2px); }
+    40% { transform: translateY(2px); }
+    50% { transform: translateY(-1px); }
+    100% { transform: translateY(0); }
+  }
+
+  .animate-tear {
+    animation: tear 0.2s steps(2) infinite;
+  }
+
+  .animate-noise {
+    animation: noise 0.1s steps(1) infinite;
+  }
+
+  .scanlines {
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      rgba(0, 0, 0, 0.5) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+}
